@@ -617,6 +617,9 @@ class AgentRuntime:
                 ):
                     # A commanded body motion (e.g. a waist turn) is issued as one longer prefix.
                     step_limit = max(step_limit, self.config.body_execute_steps)
+                if chunk.base:
+                    # One base pose target per chunk: the simulator's servo deadline is the issued length.
+                    step_limit = max(step_limit, chunk.steps)
                 chunk = chunk.prefix(step_limit)
                 chunk.metadata.update(
                     {
@@ -662,6 +665,7 @@ class AgentRuntime:
                             "right_arm": chunk.right_arm[-1],
                             "grippers": chunk.grippers[-1],
                             "body": chunk.body[-1] if chunk.body else [],
+                            **({"base_move": chunk.base[-1]} if chunk.base else {}),
                         },
                         "mode": decision.mode,
                         "backend": chunk.metadata.get("backend"),

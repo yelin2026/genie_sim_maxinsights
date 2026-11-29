@@ -1,0 +1,105 @@
+{
+  "layout": {
+    "GrapeJuice": {
+      "description": {
+        "semantic_name": [
+          "GrapeJuice"
+        ]
+      },
+      "keywords": [],
+      "tags": [],
+      "usd": "genie_beverage_bottle_009",
+      "xyz": [
+        -3.7,
+        -0.24,
+        0.9225
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "OrangeJuice": {
+      "description": {
+        "semantic_name": [
+          "OrangeJuice"
+        ]
+      },
+      "keywords": [],
+      "tags": [],
+      "usd": "juice",
+      "xyz": [
+        -3.7,
+        -0.44,
+        0.9225
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "Cola": {
+      "description": {
+        "semantic_name": [
+          "Cola"
+        ]
+      },
+      "keywords": [],
+      "tags": [],
+      "usd": "benchmark_beverage_bottle_001",
+      "xyz": [
+        -3.7,
+        -0.64,
+        0.895
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "ShoppingCart": {
+      "description": {
+        "semantic_name": [
+          "ShoppingCart"
+        ]
+      },
+      "keywords": [],
+      "tags": [],
+      "usd": "benchmark_shopping_cart_000",
+      "xyz": [
+        -4.069,
+        -1.15,
+        0.4135
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.7071067811865475,
+        0.7071067811865476
+      ]
+    }
+  },
+  "relations": {
+    "graph": {
+      "directed": true,
+      "graph": {
+        "rankdir": "LR"
+      },
+      "links": [],
+      "multigraph": false,
+      "nodes": [
+        {
+          "id": "root_scene_kosmo"
+        }
+      ]
+    }
+  },
+  "scene_id": "kosmo_appliances_kosmo_cart_drinks_l0",
+  "seed": 1
+}

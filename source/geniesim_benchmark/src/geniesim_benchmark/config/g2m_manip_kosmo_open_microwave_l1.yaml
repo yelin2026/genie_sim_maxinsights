@@ -1,0 +1,13 @@
+app:
+  enable_rate_limit: true
+  enable_ros: false
+benchmark:
+  task_name: kosmo_microwave_l1_g2m
+  platform: g2_crsb_90d
+  sub_task_name: kosmo_g2m_open_microwave_l1
+  seed: 1
+  model_arc: corobot
+  num_episode: 1
+  num_instances: 1
+  record: true
+  

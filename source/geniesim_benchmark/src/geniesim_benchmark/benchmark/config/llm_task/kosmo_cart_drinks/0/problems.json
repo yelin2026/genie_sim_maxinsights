@@ -1,0 +1,103 @@
+{
+  "problem1": {
+    "Acts": [
+      {
+        "ActionList": [
+          {
+            "ActionSetWaitAny": [
+              {
+                "Follow": "/Workspace/Objects/GrapeJuice/entity|[0.2,0.2,0.2]|right_gripper"
+              },
+              {
+                "StepOut": 600
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "PickUpOnGripper": "/Workspace/Objects/GrapeJuice/entity|right_gripper"
+              },
+              {
+                "StepOut": 600
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "InBBox": "/Workspace/Objects/GrapeJuice/entity|-4.07,-1.15,0.65|0.38,0.72,0.34"
+              },
+              {
+                "StepOut": 900
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "Follow": "/Workspace/Objects/OrangeJuice/entity|[0.2,0.2,0.2]|right_gripper"
+              },
+              {
+                "StepOut": 600
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "PickUpOnGripper": "/Workspace/Objects/OrangeJuice/entity|right_gripper"
+              },
+              {
+                "StepOut": 600
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "InBBox": "/Workspace/Objects/OrangeJuice/entity|-4.07,-1.15,0.65|0.38,0.72,0.34"
+              },
+              {
+                "StepOut": 900
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "Follow": "/Workspace/Objects/Cola/entity|[0.2,0.2,0.2]|right_gripper"
+              },
+              {
+                "StepOut": 600
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "PickUpOnGripper": "/Workspace/Objects/Cola/entity|right_gripper"
+              },
+              {
+                "StepOut": 600
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "InBBox": "/Workspace/Objects/Cola/entity|-4.07,-1.15,0.65|0.38,0.72,0.34"
+              },
+              {
+                "StepOut": 900
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Init": [],
+    "Objects": [],
+    "Problem": "put_drinks_into_cart"
+  }
+}

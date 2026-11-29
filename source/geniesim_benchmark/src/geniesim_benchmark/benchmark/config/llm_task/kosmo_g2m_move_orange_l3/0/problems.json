@@ -1,0 +1,46 @@
+{
+  "problem1": {
+    "Acts": [
+      {
+        "ActionList": [
+          {
+            "ActionSetWaitAny": [
+              {
+                "Follow": "/World/Objects/Orange|[0.3,0.3,0.3]|right_gripper"
+              },
+              {
+                "StepOut": 900
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "PickUpOnGripper": "/World/Objects/Orange|right_gripper"
+              },
+              {
+                "StepOut": 900
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "InBBox": "/World/Objects/Orange|-8.550,-2.350,0.780|1.400,0.720,0.060"
+              },
+              {
+                "StepOut": 3600
+              }
+            ]
+          },
+          {
+            "StepOut": 5400
+          }
+        ]
+      }
+    ],
+    "Init": [],
+    "Objects": [],
+    "Problem": "move_orange"
+  }
+}

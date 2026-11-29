@@ -1,0 +1,80 @@
+{
+  "instructions": [
+    {
+      "instruction": "Push the shopping cart to the bar counter, then put the grape juice, the orange juice and the cola into the shopping cart one by one."
+    }
+  ],
+  "subtask_steps": [
+    {
+      "checker": {
+        "InBBox": "/Workspace/Objects/ShoppingCart/entity|-4.170,-1.100,0.413|0.500,0.500,0.400"
+      },
+      "instruction": "Push the shopping cart to the bar counter.",
+      "step_out": 1800
+    },
+    {
+      "checker": {
+        "Follow": "/Workspace/Objects/GrapeJuice/entity|[0.2,0.2,0.2]|right_gripper"
+      },
+      "instruction": "Reach the grape juice on the counter.",
+      "step_out": 600
+    },
+    {
+      "checker": {
+        "PickUpOnGripper": "/Workspace/Objects/GrapeJuice/entity|right_gripper"
+      },
+      "instruction": "Pick up the grape juice.",
+      "step_out": 600
+    },
+    {
+      "checker": {
+        "InBBox": "/Workspace/Objects/GrapeJuice/entity|-4.170,-1.100,0.654|0.438,0.778,0.340"
+      },
+      "instruction": "Put the grape juice into the shopping cart.",
+      "step_out": 900
+    },
+    {
+      "checker": {
+        "Follow": "/Workspace/Objects/OrangeJuice/entity|[0.2,0.2,0.2]|right_gripper"
+      },
+      "instruction": "Reach the orange juice on the counter.",
+      "step_out": 600
+    },
+    {
+      "checker": {
+        "PickUpOnGripper": "/Workspace/Objects/OrangeJuice/entity|right_gripper"
+      },
+      "instruction": "Pick up the orange juice.",
+      "step_out": 600
+    },
+    {
+      "checker": {
+        "InBBox": "/Workspace/Objects/OrangeJuice/entity|-4.170,-1.100,0.654|0.438,0.778,0.340"
+      },
+      "instruction": "Put the orange juice into the shopping cart.",
+      "step_out": 900
+    },
+    {
+      "checker": {
+        "Follow": "/Workspace/Objects/Cola/entity|[0.2,0.2,0.2]|right_gripper"
+      },
+      "instruction": "Reach the cola on the counter.",
+      "step_out": 600
+    },
+    {
+      "checker": {
+        "PickUpOnGripper": "/Workspace/Objects/Cola/entity|right_gripper"
+      },
+      "instruction": "Pick up the cola.",
+      "step_out": 600
+    },
+    {
+      "checker": {
+        "InBBox": "/Workspace/Objects/Cola/entity|-4.170,-1.100,0.654|0.438,0.778,0.340"
+      },
+      "instruction": "Put the cola into the shopping cart.",
+      "step_out": 900
+    }
+  ],
+  "task_id": "kosmo_g2m_cart_drinks_l0"
+}

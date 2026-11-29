@@ -49,6 +49,7 @@ from .motion_context import (
     without_speed_context,
 )
 from .prompts import (
+    BASE_INSTRUCTIONS,
     FINAL_HOLD_INSTRUCTIONS,
     STATIC_RGB_CALIBRATION_INSTRUCTIONS,
     WAIST_INSTRUCTIONS,
@@ -114,7 +115,7 @@ def _normalize_motion_decision(data: Any, observation: Observation) -> Any:
             if isinstance(value, list) and len(value) == 3:
                 observed = observation.eef(arm, frame)
                 normalized[key] = value + observed[3:]
-        for key in ("grippers", "waist_yaw"):
+        for key in ("grippers", "waist_yaw", "base_move"):
             if normalized.get(key) is None:
                 normalized.pop(key, None)
         waypoints.append(normalized)
@@ -371,6 +372,7 @@ class ResponsesPlanner:
         self._unrestricted_fixed_motion = False
         self._prompt_profile: PromptProfile = "review"
         self._waist_control_active = False
+        self._base_control_active = False
         self._final_hold_active = False
         self._episode_start_body: list[float] | None = None
         self._visual_sequence: int | None = None
@@ -382,6 +384,7 @@ class ResponsesPlanner:
     def reset(self) -> None:
         self._prompt_profile = "review"
         self._waist_control_active = False
+        self._base_control_active = False
         self._final_hold_active = False
         self._episode_start_body = None
         self._ranked_motion_candidates = False
@@ -794,6 +797,9 @@ class ResponsesPlanner:
         self._waist_control_active = self._prompt_profile == "motion" and bool(
             context.get("execution", {}).get("executors", {}).get("motion", {}).get("waist_control")
         )
+        self._base_control_active = self._prompt_profile == "motion" and bool(
+            context.get("execution", {}).get("executors", {}).get("motion", {}).get("base_control")
+        )
         self._final_hold_active = bool(context.get("execution", {}).get("complete_hold_steps"))
         self._fixed_motion_steps = (
             context.get("execution", {})
@@ -1185,6 +1191,7 @@ class ResponsesPlanner:
         """Instructions for optional per-request context: waist control and motion options."""
         return (
             (WAIST_INSTRUCTIONS if waist and self._waist_control_active else "")
+            + (BASE_INSTRUCTIONS if self._base_control_active else "")
             + (FINAL_HOLD_INSTRUCTIONS if self._final_hold_active else "")
             + (
                 ranked_motion_instructions(self._ranked_motion_candidate_count)

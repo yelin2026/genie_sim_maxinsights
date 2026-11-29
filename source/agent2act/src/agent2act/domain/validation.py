@@ -34,6 +34,10 @@ class ActionValidator:
             raise ContractError("body actions require configured body joints")
         if chunk.body and len(chunk.body) != chunk.steps:
             raise ContractError("body actions must have the same horizon")
+        if not isinstance(chunk.base, list) or (chunk.base and len(chunk.base) != chunk.steps):
+            raise ContractError("base actions must have the same horizon")
+        for values in chunk.base:
+            vector(values, 3, "base action")
         vector(obs.body, len(s.body_joints), "observed body")
         # Like grippers: setpoint continuity is checked against the last issued body command.
         previous_body = vector(

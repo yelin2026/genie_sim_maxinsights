@@ -1,0 +1,31 @@
+{
+  "instructions": [
+    {
+      "instruction": "Pick up the orange on the bar counter and put it on booth table T09 (the left-hand table of the booths along the far wall)."
+    }
+  ],
+  "subtask_steps": [
+    {
+      "checker": {
+        "Follow": "/World/Objects/Orange|[0.3,0.3,0.3]|right_gripper"
+      },
+      "instruction": "Go to the orange on the bar counter.",
+      "step_out": 900
+    },
+    {
+      "checker": {
+        "PickUpOnGripper": "/World/Objects/Orange|right_gripper"
+      },
+      "instruction": "Pick up the orange.",
+      "step_out": 900
+    },
+    {
+      "checker": {
+        "InBBox": "/World/Objects/Orange|-8.460,-7.340,0.769|0.700,1.180,0.060"
+      },
+      "instruction": "Carry the orange to T09 and put it down on the table.",
+      "step_out": 3600
+    }
+  ],
+  "task_id": "kosmo_g2m_move_orange_l2"
+}

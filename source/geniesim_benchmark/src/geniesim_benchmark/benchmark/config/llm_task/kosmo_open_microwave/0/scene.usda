@@ -1,0 +1,14 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "kosmo 家电店：任务物体（微波炉 / 保温壶）已在背景 kosmo_appliances/scene.usda 的 /World/Objects 下，这里不再加物体"
+)
+
+def "World"
+{
+    def "Objects"
+    {
+    }
+}

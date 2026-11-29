@@ -1,0 +1,17 @@
+{
+  "instructions": [
+    {
+      "instruction": "Open the microwave door."
+    }
+  ],
+  "subtask_steps": [
+    {
+      "checker": {
+        "PushPull": "/World/Objects/Microwave/Model/Links/cabinet|1.309|1.86|0"
+      },
+      "instruction": "Open the microwave door.",
+      "step_out": 1800
+    }
+  ],
+  "task_id": "kosmo_open_microwave_l4"
+}

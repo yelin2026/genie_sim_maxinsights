@@ -1,0 +1,31 @@
+{
+  "instructions": [
+    {
+      "instruction": "Pick up the thermos on the bar counter and put it on booth table T11 (the right-hand table of the booths along the far wall)."
+    }
+  ],
+  "subtask_steps": [
+    {
+      "checker": {
+        "Follow": "/World/Objects/KettleFrontLeft/Model/Links/vessel|[0.3,0.3,0.3]|right_gripper"
+      },
+      "instruction": "Go to the thermos on the bar counter.",
+      "step_out": 900
+    },
+    {
+      "checker": {
+        "PickUpOnGripper": "/World/Objects/KettleFrontLeft/Model/Links/vessel|right_gripper"
+      },
+      "instruction": "Pick up the thermos.",
+      "step_out": 900
+    },
+    {
+      "checker": {
+        "InBBox": "/World/Objects/KettleFrontLeft/Model/Links/vessel|-4.330,-7.380,0.731|0.760,1.300,0.060"
+      },
+      "instruction": "Carry the thermos to T11 and put it down on the table.",
+      "step_out": 3600
+    }
+  ],
+  "task_id": "kosmo_g2m_move_thermos_l0"
+}

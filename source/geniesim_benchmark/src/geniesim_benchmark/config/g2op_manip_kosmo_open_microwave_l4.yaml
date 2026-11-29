@@ -1,0 +1,12 @@
+app:
+  physics_step: 60
+  enable_rate_limit: true
+  enable_ros: false
+benchmark:
+  task_name: kosmo_microwave_l4_g2_op
+  platform: g2_op
+  sub_task_name: kosmo_open_microwave_l4
+  seed: 1
+  model_arc: corobot
+  num_episode: 1
+  record: false

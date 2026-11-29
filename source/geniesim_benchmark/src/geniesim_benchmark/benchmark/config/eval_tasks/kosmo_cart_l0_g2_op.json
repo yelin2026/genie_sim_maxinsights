@@ -1,0 +1,113 @@
+{
+  "generalization": {
+    "init_base": {
+      "enable": true,
+      "num": 0,
+      "x_thresh": 0.01,
+      "y_thresh": 0.01
+    },
+    "init_joint": {
+      "enable": true,
+      "num": 0,
+      "thresh": 0.1
+    },
+    "lights": {
+      "enable": false,
+      "intensity": [
+        8000,
+        12000,
+        16000
+      ],
+      "num": 0,
+      "temperature": [
+        3000,
+        6000,
+        9000
+      ]
+    },
+    "material": {
+      "enable": false,
+      "num": 0
+    }
+  },
+  "objects": {
+    "constraints": null,
+    "extra_objects": [],
+    "fix_objects": [],
+    "task_related_objects": []
+  },
+  "problem_instance": 0,
+  "recording_setting": {
+    "camera_list": [
+      "/genie/head_link3/head_front_Camera",
+      "/genie/gripper_l_base_link/Left_Camera",
+      "/genie/gripper_r_base_link/Right_Camera"
+    ],
+    "fps": 30,
+    "num_of_episode": 1
+  },
+  "robot": {
+    "arm": "right",
+    "robot_cfg": "G2_omnipicker.json",
+    "robot_id": "G2",
+    "robot_init_pose": {
+      "workspace_00": {
+        "position": [
+          -4.249,
+          -0.33999999999999997,
+          0.0
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "scene": {
+    "function_space_objects": {
+      "workspace_00": {
+        "material_obj_prim": {},
+        "position": [
+          -3.7000000000000006,
+          -0.44,
+          0.9225
+        ],
+        "quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "scene_id": "workspace_00",
+    "scene_info_dir": "background/kosmo_appliances/genie_g2",
+    "scene_usd": "background/kosmo_appliances/genie_g2/background.usda"
+  },
+  "stages": [
+    {
+      "action": "pick",
+      "active": {
+        "object_id": "gripper",
+        "primitive": null
+      },
+      "extra_params": {
+        "pick_up_direction": "z",
+        "pick_up_distance": 0.12
+      },
+      "passive": {
+        "object_id": "GrapeJuice",
+        "primitive": null
+      }
+    }
+  ],
+  "task": "kosmo_cart_l0_g2_op"
+}

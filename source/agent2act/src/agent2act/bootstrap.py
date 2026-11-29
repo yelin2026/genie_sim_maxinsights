@@ -10,6 +10,7 @@ from typing import Any
 from uuid import uuid4
 
 from agent2act.adapters.kinematics.urdf import UrdfKinematics
+from agent2act.adapters.motion.base import BaseMotionExecutor
 from agent2act.adapters.motion.urdf_joint import UrdfJointMotion
 from agent2act.adapters.planners.anthropic import AnthropicPlanner
 from agent2act.adapters.planners.chat_completions import ChatCompletionsPlanner
@@ -95,12 +96,17 @@ class ApplicationFactory:
                 rollback.callback(codec.close)
                 planner = self.registry.planners.resolve(settings.planner.type)(settings.planner.options)
                 rollback.callback(planner.close)
+                motion_options = dict(settings.motion_backend.options)
+                base_control = motion_options.pop("base_control", None)
                 motion = self.registry.motions.resolve(settings.motion_backend.type)(
                     spec,
                     settings.motion.to_timing(settings.execution.execute_steps),
-                    settings.motion_backend.options,
+                    motion_options,
                 )
                 rollback.callback(motion.close)
+                if base_control is not None:
+                    motion = BaseMotionExecutor(motion, spec, base_control)
+                    rollback.callback(motion.close)
                 if settings.ranked_motion_candidates:
                     motion = RankedMotionExecutor(motion, spec, settings.ranked_motion_candidate_count)
                     rollback.callback(motion.close)

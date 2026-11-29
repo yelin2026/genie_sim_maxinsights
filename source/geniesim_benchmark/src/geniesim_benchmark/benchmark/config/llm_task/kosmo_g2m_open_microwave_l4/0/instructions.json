@@ -1,0 +1,17 @@
+{
+  "instructions": [
+    {
+      "instruction": "Go to the microwave on the counter and open its door fully."
+    }
+  ],
+  "subtask_steps": [
+    {
+      "checker": {
+        "PushPull": "/World/Objects/Microwave/Model/Links/cabinet|1.309|1.86|0"
+      },
+      "instruction": "Go to the microwave on the counter and open its door fully.",
+      "step_out": 1800
+    }
+  ],
+  "task_id": "kosmo_g2m_open_microwave_l4"
+}

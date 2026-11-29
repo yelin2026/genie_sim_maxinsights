@@ -1,0 +1,31 @@
+{
+  "instructions": [
+    {
+      "instruction": "Pick up the thermos and put it on the counter about 60 centimeters to your right."
+    }
+  ],
+  "subtask_steps": [
+    {
+      "checker": {
+        "Follow": "/World/Objects/KettleRearRight/Model/Links/vessel|[0.3,0.3,0.3]|right_gripper"
+      },
+      "instruction": "Reach the thermos.",
+      "step_out": 600
+    },
+    {
+      "checker": {
+        "PickUpOnGripper": "/World/Objects/KettleRearRight/Model/Links/vessel|right_gripper"
+      },
+      "instruction": "Pick up the thermos.",
+      "step_out": 900
+    },
+    {
+      "checker": {
+        "InBBox": "/World/Objects/KettleRearRight/Model/Links/vessel|-3.675,-1.400,0.844|0.250,0.300,0.060"
+      },
+      "instruction": "Put the thermos down on the target surface.",
+      "step_out": 1500
+    }
+  ],
+  "task_id": "kosmo_move_thermos_l3"
+}

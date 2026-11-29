@@ -166,6 +166,8 @@ class ActionChunk:
     grippers: list[list[float]]
     metadata: dict[str, Any] = field(default_factory=dict)
     body: list[list[float]] = field(default_factory=list)
+    # Mobile-base pose delta per step, [forward_m, left_m, yaw_rad] relative to the chunk-start base pose.
+    base: list[list[float]] = field(default_factory=list)
 
     @property
     def steps(self) -> int:
@@ -181,6 +183,7 @@ class ActionChunk:
             self.grippers[:steps],
             dict(self.metadata),
             self.body[:steps],
+            self.base[:steps],
         )
 
     @classmethod
@@ -188,7 +191,7 @@ class ActionChunk:
         if not isinstance(data, dict):
             raise ContractError("action must be an object")
         expected = {"kind", "frame", "dt_s", "left_arm", "right_arm", "grippers"}
-        if set(data) - {"body"} != expected:
+        if set(data) - {"body", "base"} != expected:
             raise ContractError(f"action requires exactly {sorted(expected)}")
         return cls(**data)
 

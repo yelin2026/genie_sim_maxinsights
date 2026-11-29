@@ -77,6 +77,8 @@ def encode_result(chunk: ActionChunk, *, history: dict, need_depth: bool) -> dic
             "left_effector": [[g[0]] for g in chunk.grippers],
             "right_effector": [[g[1]] for g in chunk.grippers],
             **({"waist": {"kind": "JOINT_ABS", "values": chunk.body}} if chunk.body else {}),
+            # CoRobot servoes the base toward the LAST row, relative to the chunk-start base pose.
+            **({"wheels": {"kind": "POSE_DELTA", "values": chunk.base}} if chunk.base else {}),
             "history": history,
             "need_depth": need_depth,
             **({"episode_done": True} if chunk.metadata.get("episode_terminal") is True else {}),

@@ -45,6 +45,30 @@ waist_control.limits_rad. waist_control.episode_start_rad is the waist angle at 
 return to it when the task asks for the initial posture.
 """
 
+BASE_INSTRUCTIONS = """
+
+MOBILE BASE CONTROL
+context.execution.base_control is present: the robot stands on a mobile base that you can drive. A
+motion decision whose ONLY waypoint is {"base_move":[forward_m, left_m, yaw_rad]} moves the base by that
+amount relative to its CURRENT pose, in the current base_link frame: forward_m along the current
+heading, left_m sideways to the left (negative = right), yaw_rad the final heading change
+(positive turns left / counterclockwise seen from above, negative turns right). Example: turn right by
+90 degrees in place is [0, 0, -1.5708]; drive 0.8 m straight ahead is [0.8, 0, 0]. The base reaches the
+translated point and the final heading together. Stay within base_control.max_translation_m and
+base_control.max_rotation_rad; split longer trips into several moves. A base_move waypoint may also
+carry grippers (for example keep a grasp closed), but no arm poses and no waist_yaw: both arms keep
+their joint angles and ride with the base, so a grasped object or a held handle (such as a shopping
+cart) is carried or pushed along. Move the arms in separate decisions before or after the drive; while
+arms move, the base holds its last position. For ranked candidates, the alternatives may be the same
+base_move or different moves toward the same goal. Because base_link moves with the robot, every
+base_link coordinate of the scene changes after a drive: re-estimate object positions from the next
+observation, never reuse old base_link targets. No world position of the base is reported: use the head
+camera to judge how far to drive (the floor, tables and shelves give scale), drive in moderate steps
+when the distance is uncertain, and confirm the new position from the next images before reaching.
+Drive the base when a target is out of the arms' reach or a task needs the robot somewhere else; do not
+drive for corrections of a few centimetres that the arms can make.
+"""
+
 STATIC_RGB_CALIBRATION_INSTRUCTIONS = """
 
 RGB camera calibration in this request:

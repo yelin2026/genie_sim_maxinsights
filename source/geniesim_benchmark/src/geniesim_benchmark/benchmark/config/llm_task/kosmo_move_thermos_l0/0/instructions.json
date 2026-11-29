@@ -1,0 +1,31 @@
+{
+  "instructions": [
+    {
+      "instruction": "Pick up the thermos from the counter and put it on the island counter behind you."
+    }
+  ],
+  "subtask_steps": [
+    {
+      "checker": {
+        "Follow": "/World/Objects/KettleFrontLeft/Model/Links/vessel|[0.3,0.3,0.3]|right_gripper"
+      },
+      "instruction": "Reach the thermos.",
+      "step_out": 600
+    },
+    {
+      "checker": {
+        "PickUpOnGripper": "/World/Objects/KettleFrontLeft/Model/Links/vessel|right_gripper"
+      },
+      "instruction": "Pick up the thermos.",
+      "step_out": 900
+    },
+    {
+      "checker": {
+        "InBBox": "/World/Objects/KettleFrontLeft/Model/Links/vessel|-4.930,-3.050,1.100|0.540,0.600,0.060"
+      },
+      "instruction": "Put the thermos down on the target surface.",
+      "step_out": 1500
+    }
+  ],
+  "task_id": "kosmo_move_thermos_l0"
+}

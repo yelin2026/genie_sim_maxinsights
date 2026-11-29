@@ -1,0 +1,9 @@
+{
+  "instructions": [
+    {
+      "instruction": "Navigate to the marked goal on the floor without touching anything."
+    }
+  ],
+  "subtask_steps": [],
+  "task_id": "g2m_nav_store"
+}

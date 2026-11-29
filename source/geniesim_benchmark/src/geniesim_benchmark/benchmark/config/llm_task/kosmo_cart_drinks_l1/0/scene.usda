@@ -1,0 +1,149 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = "kosmo G2 装饮料 L1：水吧台靠微波炉一侧，可乐在左、间距不等（不含推车）"
+)
+
+def "World"
+{
+    def "Objects"
+    {
+        def Xform "Cola" (
+            prepend payload = @/geniesim_assets/objects/benchmark/beverage_bottle/benchmark_beverage_bottle_001/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-3.68, -1.22, 0.895)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity"
+            {
+                float physics:mass = 0.35
+            }
+        }
+
+        def Xform "GrapeJuice" (
+            prepend payload = @/geniesim_assets/objects/genie/beverage_bottle/genie_beverage_bottle_009/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.95371693, 0, 0, 0.3007058)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-3.72, -1.45, 0.9225)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity"
+            {
+                float physics:mass = 0.55
+            }
+        }
+
+        def Xform "OrangeJuice" (
+            prepend payload = @/geniesim_assets/objects/genie/juice/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.9063078, 0, 0, -0.42261827)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-3.66, -1.63, 0.9225)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity"
+            {
+                float physics:mass = 0.55
+            }
+        }
+
+        def Xform "ShoppingCart" (
+            prepend payload = @/geniesim_assets/objects/benchmark/shopping_cart/benchmark_shopping_cart_000/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.70710677, 0, 0, 0.70710677)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-4.069, -2.1433333333333335, 0.4135)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity"
+            {
+                float physics:mass = 12
+
+                over "body"
+                {
+                    over "visual"
+                    {
+                        bool physics:collisionEnabled = 0
+                    }
+                }
+
+                def "simple_collision"
+                {
+                    def Cube "floor" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.74, 0.02, 0.4)
+                        double3 xformOp:translate = (0, 0.06, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wall_l" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.76, 0.35, 0.012)
+                        double3 xformOp:translate = (0, 0.235, 0.205)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wall_r" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.76, 0.35, 0.012)
+                        double3 xformOp:translate = (0, 0.235, -0.205)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wall_f" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.012, 0.35, 0.4)
+                        double3 xformOp:translate = (0.375, 0.235, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wall_b" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.012, 0.35, 0.4)
+                        double3 xformOp:translate = (-0.375, 0.235, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "chassis" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI"]
+                    )
+                    {
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.7, 0.1, 0.4)
+                        double3 xformOp:translate = (0, -0.36, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+            }
+        }
+    }
+}
+

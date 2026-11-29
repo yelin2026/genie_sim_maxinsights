@@ -1,0 +1,46 @@
+{
+  "problem1": {
+    "Acts": [
+      {
+        "ActionList": [
+          {
+            "ActionSetWaitAny": [
+              {
+                "Follow": "/World/Objects/KettleRearLeft/Model/Links/vessel|[0.3,0.3,0.3]|right_gripper"
+              },
+              {
+                "StepOut": 600
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "PickUpOnGripper": "/World/Objects/KettleRearLeft/Model/Links/vessel|right_gripper"
+              },
+              {
+                "StepOut": 900
+              }
+            ]
+          },
+          {
+            "ActionSetWaitAny": [
+              {
+                "InBBox": "/World/Objects/KettleRearLeft/Model/Links/vessel|-4.930,-2.366,1.100|0.540,0.582,0.060"
+              },
+              {
+                "StepOut": 1500
+              }
+            ]
+          },
+          {
+            "StepOut": 5400
+          }
+        ]
+      }
+    ],
+    "Init": [],
+    "Objects": [],
+    "Problem": "move_thermos"
+  }
+}

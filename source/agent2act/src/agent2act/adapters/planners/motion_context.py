@@ -57,6 +57,11 @@ def _with_waist_control(result: dict[str, Any], execution: dict[str, Any]) -> di
         result["context"]["execution"]["waist_control"] = deepcopy(waist)
         if execution.get("body_execute_steps"):
             result["context"]["execution"]["body_execute_steps"] = execution["body_execute_steps"]
+    base = execution.get("base_control") or execution.get("executors", {}).get("motion", {}).get(
+        "base_control"
+    )
+    if base:
+        result["context"]["execution"]["base_control"] = deepcopy(base)
     return result
 
 

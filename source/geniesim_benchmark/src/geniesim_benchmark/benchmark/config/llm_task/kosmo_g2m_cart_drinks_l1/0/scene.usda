@@ -1,0 +1,367 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = "kosmo G2 移动版 推车装饮料 L1：水吧台靠微波炉一侧，可乐在左、间距不等（tools/kosmo/g2m/build_cart_drinks.py 生成）"
+)
+
+def "World"
+{
+    def "Objects"
+    {
+        def Xform "Cola" (
+            prepend payload = @/geniesim_assets/objects/benchmark/beverage_bottle/benchmark_beverage_bottle_001/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-3.68, -1.22, 0.895)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI"]
+            )
+            {
+                float physics:mass = 0.35
+                bool physxRigidBody:enableCCD = 1
+                float physxRigidBody:maxDepenetrationVelocity = 1
+                int physxRigidBody:solverPositionIterationCount = 16
+                int physxRigidBody:solverVelocityIterationCount = 2
+
+                over "body"
+                {
+                    over "visual" (
+                        prepend apiSchemas = ["PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "convexHull"
+                        float physxCollision:contactOffset = 0.004
+                        float physxCollision:restOffset = 0
+                    }
+                }
+
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.4
+                    float physics:restitution = 0.05
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "average"
+                }
+            }
+        }
+
+        def Xform "GrapeJuice" (
+            prepend payload = @/geniesim_assets/objects/genie/beverage_bottle/genie_beverage_bottle_009/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.95371693, 0, 0, 0.3007058)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-3.72, -1.45, 0.9225)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI"]
+            )
+            {
+                float physics:mass = 0.45
+                bool physxRigidBody:enableCCD = 1
+                float physxRigidBody:maxDepenetrationVelocity = 1
+                int physxRigidBody:solverPositionIterationCount = 16
+                int physxRigidBody:solverVelocityIterationCount = 2
+
+                over "body"
+                {
+                    over "visual" (
+                        prepend apiSchemas = ["PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "convexHull"
+                        float physxCollision:contactOffset = 0.004
+                        float physxCollision:restOffset = 0
+                    }
+                }
+
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.4
+                    float physics:restitution = 0.05
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "average"
+                }
+            }
+        }
+
+        def Xform "OrangeJuice" (
+            prepend payload = @/geniesim_assets/objects/genie/juice/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.9063078, 0, 0, -0.42261827)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-3.66, -1.63, 0.9225)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI"]
+            )
+            {
+                float physics:mass = 0.45
+                bool physxRigidBody:enableCCD = 1
+                float physxRigidBody:maxDepenetrationVelocity = 1
+                int physxRigidBody:solverPositionIterationCount = 16
+                int physxRigidBody:solverVelocityIterationCount = 2
+
+                over "body"
+                {
+                    over "visual" (
+                        prepend apiSchemas = ["PhysxCollisionAPI"]
+                    )
+                    {
+                        uniform token physics:approximation = "convexHull"
+                        float physxCollision:contactOffset = 0.004
+                        float physxCollision:restOffset = 0
+                    }
+                }
+
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.4
+                    float physics:restitution = 0.05
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "average"
+                }
+            }
+        }
+
+        def Xform "ShoppingCart" (
+            prepend payload = @/geniesim_assets/objects/benchmark/shopping_cart/benchmark_shopping_cart_000/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.70710677, 0, 0, 0.70710677)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-4.17, -0.46, 0.4135)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity" (
+                prepend apiSchemas = ["PhysxRigidBodyAPI"]
+            )
+            {
+                float physics:mass = 12
+                float physxRigidBody:maxDepenetrationVelocity = 1
+                int physxRigidBody:solverPositionIterationCount = 16
+                int physxRigidBody:solverVelocityIterationCount = 2
+
+                over "body"
+                {
+                    over "visual"
+                    {
+                        bool physics:collisionEnabled = 0
+                    }
+                }
+
+                def "simple_collision"
+                {
+                    def Cube "floor" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Objects/ShoppingCart/PhysicsMaterials/cart_wire> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.69, 0.07, 0.37)
+                        double3 xformOp:translate = (-0.045, 0.035, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wall_l" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Objects/ShoppingCart/PhysicsMaterials/cart_wire> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.72, 0.26, 0.02)
+                        double3 xformOp:translate = (-0.05, 0.19, 0.2)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wall_r" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Objects/ShoppingCart/PhysicsMaterials/cart_wire> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.72, 0.26, 0.02)
+                        double3 xformOp:translate = (-0.05, 0.19, -0.2)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wall_f" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Objects/ShoppingCart/PhysicsMaterials/cart_wire> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.02, 0.26, 0.42)
+                        double3 xformOp:translate = (0.3, 0.19, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wall_b" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Objects/ShoppingCart/PhysicsMaterials/cart_wire> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.02, 0.26, 0.42)
+                        double3 xformOp:translate = (-0.4, 0.19, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "chassis" (
+                        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Objects/ShoppingCart/PhysicsMaterials/cart_wire> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.7, 0.08, 0.36)
+                        double3 xformOp:translate = (-0.05, -0.29, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "handle" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Objects/ShoppingCart/PhysicsMaterials/cart_wire> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.035, 0.035, 0.42)
+                        double3 xformOp:translate = (0.385, 0.385, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wheel_fl" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Objects/ShoppingCart/PhysicsMaterials/cart_caster> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        float physxCollision:contactOffset = 0.01
+                        float physxCollision:restOffset = 0
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.08, 0.04, 0.05)
+                        double3 xformOp:translate = (-0.37, -0.39, 0.14)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wheel_fr" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Objects/ShoppingCart/PhysicsMaterials/cart_caster> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        float physxCollision:contactOffset = 0.01
+                        float physxCollision:restOffset = 0
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.08, 0.04, 0.05)
+                        double3 xformOp:translate = (-0.37, -0.39, -0.14)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wheel_rl" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Objects/ShoppingCart/PhysicsMaterials/cart_caster_rear> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        float physxCollision:contactOffset = 0.01
+                        float physxCollision:restOffset = 0
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.08, 0.04, 0.05)
+                        double3 xformOp:translate = (0.17, -0.39, 0.2)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+
+                    def Cube "wheel_rr" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI", "PhysxCollisionAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Objects/ShoppingCart/PhysicsMaterials/cart_caster_rear> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        float physxCollision:contactOffset = 0.01
+                        float physxCollision:restOffset = 0
+                        uniform token purpose = "guide"
+                        double size = 1
+                        float3 xformOp:scale = (0.08, 0.04, 0.05)
+                        double3 xformOp:translate = (0.17, -0.39, -0.2)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                    }
+                }
+            }
+
+            def Scope "PhysicsMaterials"
+            {
+                def Material "cart_wire" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.4
+                    float physics:restitution = 0
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:restitutionCombineMode = "min"
+                }
+
+                def Material "cart_caster" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.1
+                    float physics:restitution = 0
+                    float physics:staticFriction = 0.1
+                    uniform token physxMaterial:frictionCombineMode = "min"
+                }
+
+                def Material "cart_caster_rear" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.2
+                    float physics:restitution = 0
+                    float physics:staticFriction = 0.2
+                    uniform token physxMaterial:frictionCombineMode = "min"
+                }
+            }
+        }
+    }
+}
+

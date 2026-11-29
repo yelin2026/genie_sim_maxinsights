@@ -1,0 +1,20 @@
+{
+  "layout": {},
+  "relations": {
+    "graph": {
+      "directed": true,
+      "graph": {
+        "rankdir": "LR"
+      },
+      "links": [],
+      "multigraph": false,
+      "nodes": [
+        {
+          "id": "root_scene_kosmo"
+        }
+      ]
+    }
+  },
+  "scene_id": "kosmo_appliances_kosmo_open_microwave_l1",
+  "seed": 1
+}
