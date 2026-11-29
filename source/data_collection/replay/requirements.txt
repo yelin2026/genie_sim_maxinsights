@@ -1,0 +1,24 @@
+# Python dependencies for replay and its built-in data conversion.
+# Docker preserves the actual bundled SDK versions with generated constraints.
+# Reuse existing Isaac Sim 6.2 and FFmpeg installations.
+# Install them separately only when missing; see README.md.
+
+# Shared transforms, array processing and deformable smoothing.
+numpy
+numba
+scipy
+
+# Recording conversion and metadata.
+h5py
+PyYAML
+pytz
+
+# Logging and resource usage.
+colorama
+psutil
+
+# RGB/depth image I/O. Isaac Sim supplies the GUI when requested.
+# OpenCV is supplied by the Isaac Sim runtime.
+
+# Camera noise kernels; version declared in docker/Dockerfile.
+warp-lang

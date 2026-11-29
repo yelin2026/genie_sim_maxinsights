@@ -1,0 +1,200 @@
+{
+  "layout": {
+    "benchmark_beverage_bottle_30ff7c5c": {
+      "description": {},
+      "keywords": [
+        "product",
+        "red",
+        "red_bull",
+        "on_desk"
+      ],
+      "tags": [
+        "root_scene_e22e3e29",
+        "desk_with_product_and_bag_26cd07a5",
+        "place_product_on_desk_7e819171",
+        "select_product_4dcdec0d",
+        "benchmark_beverage_bottle_30ff7c5c"
+      ],
+      "usd": "benchmark_beverage_bottle_073",
+      "xyz": [
+        -0.106,
+        -0.142,
+        0.86
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.895955,
+        0.444145
+      ]
+    },
+    "benchmark_handbag_61ef6eb2": {
+      "description": {},
+      "keywords": [
+        "handbag",
+        "bag",
+        "left_area",
+        "on_desk"
+      ],
+      "tags": [
+        "root_scene_e22e3e29",
+        "desk_with_product_and_bag_26cd07a5",
+        "place_bag_on_desk_5b527abe",
+        "benchmark_handbag_61ef6eb2"
+      ],
+      "usd": "benchmark_handbag_004",
+      "xyz": [
+        0.027,
+        0.109,
+        0.925
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.719864,
+        0.694115
+      ]
+    },
+    "table_72622650": {
+      "description": {
+        "color": "white",
+        "descriptive_terms": [
+          "simple",
+          "modern",
+          "compact",
+          "stable",
+          "functional"
+        ],
+        "dimensions": [
+          0.1687,
+          0.0668,
+          0.0668
+        ],
+        "full_description": [
+          "A white rectangular table with a flat top and four slender legs, viewed from multiple angles."
+        ],
+        "materials": [
+          "plastic",
+          "metal"
+        ],
+        "object_category": [
+          "furniture",
+          "table"
+        ],
+        "semantic_name": [
+          "table"
+        ],
+        "shape": "rectangular",
+        "unit": "m"
+      },
+      "keywords": [
+        "workspace_table",
+        "table",
+        "white",
+        "desktop_with_legs"
+      ],
+      "tags": [
+        "root_scene_e22e3e29",
+        "desk_with_product_and_bag_26cd07a5",
+        "table_72622650"
+      ],
+      "usd": "table_000",
+      "xyz": [
+        0.0,
+        0.0,
+        0.365
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "relations": {
+    "graph": {
+      "directed": true,
+      "edges": [
+        {
+          "source": "root_scene_e22e3e29",
+          "target": "desk_with_product_and_bag_26cd07a5"
+        },
+        {
+          "source": "desk_with_product_and_bag_26cd07a5",
+          "target": "table_72622650"
+        },
+        {
+          "source": "desk_with_product_and_bag_26cd07a5",
+          "target": "place_bag_on_desk_5b527abe"
+        },
+        {
+          "source": "desk_with_product_and_bag_26cd07a5",
+          "target": "place_product_on_desk_7e819171"
+        },
+        {
+          "source": "place_bag_on_desk_5b527abe",
+          "target": "benchmark_handbag_61ef6eb2"
+        },
+        {
+          "source": "place_product_on_desk_7e819171",
+          "target": "select_product_4dcdec0d"
+        },
+        {
+          "source": "select_product_4dcdec0d",
+          "target": "benchmark_beverage_bottle_30ff7c5c"
+        }
+      ],
+      "graph": {
+        "rankdir": "LR"
+      },
+      "multigraph": false,
+      "nodes": [
+        {
+          "id": "root_scene_e22e3e29"
+        },
+        {
+          "id": "desk_with_product_and_bag_26cd07a5"
+        },
+        {
+          "id": "table_72622650",
+          "tags": [
+            "workspace_table",
+            "table",
+            "white",
+            "desktop_with_legs"
+          ]
+        },
+        {
+          "id": "place_bag_on_desk_5b527abe"
+        },
+        {
+          "id": "benchmark_handbag_61ef6eb2",
+          "tags": [
+            "handbag",
+            "bag",
+            "left_area",
+            "on_desk"
+          ]
+        },
+        {
+          "id": "place_product_on_desk_7e819171"
+        },
+        {
+          "id": "select_product_4dcdec0d"
+        },
+        {
+          "id": "benchmark_beverage_bottle_30ff7c5c",
+          "tags": [
+            "product",
+            "red",
+            "red_bull",
+            "on_desk"
+          ]
+        }
+      ]
+    }
+  },
+  "scene_id": "desk_with_product_and_bag",
+  "seed": 1027700922
+}

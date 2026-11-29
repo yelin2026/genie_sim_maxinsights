@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "default_source": "modelscope",
+  "sources": {
+    "modelscope": {
+      "endpoint": "https://www.modelscope.cn",
+      "dataset": "agibot_world/GenieSimAssets",
+      "ref": "master"
+    },
+    "huggingface": {
+      "endpoint": "https://huggingface.co",
+      "dataset": "agibot-world/GenieSimAssets"
+    }
+  },
+  "artifacts": {
+    "universal": {
+      "filename": "pyuipc.whl",
+      "path": "wheels/libuipc/pyuipc.whl",
+      "size": 57513481,
+      "sha256": "1c07165a5f92292bb0703d66af44fddd44bf738fee479c77673253c9e52669fb",
+      "version": "0.9.0+pdfopt.ef5bfa2.sm89sm120.cu128.licensefix2.pathfix1",
+      "python_tag": "cp312-cp312",
+      "platform": "linux_x86_64",
+      "cuda": "12.8",
+      "cuda_architectures": [
+        89,
+        120
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "camera": {
+    "/robot/arm_l_end_link/hand_left_camera": [
+      640,
+      480
+    ],
+    "/robot/arm_r_end_link/hand_right_camera": [
+      640,
+      480
+    ],
+    "/robot/base_link/head_camera": [
+      640,
+      480
+    ]
+  },
+  "closed_positions": {
+    "left": [
+      0
+    ],
+    "right": [
+      0
+    ]
+  },
+  "gripper": {
+    "closed_velocities": {
+      "left": [
+        -50
+      ],
+      "right": [
+        -50
+      ]
+    },
+    "end_effector_name": {
+      "left": "gripper_l_center",
+      "right": "gripper_r_center"
+    },
+    "end_effector_prim_path": {
+      "left": "/robot/gripper_l_base_link/gripper_l_center",
+      "right": "/robot/gripper_r_base_link/gripper_r_center"
+    },
+    "finger_names": {
+      "left": [
+        "gripper_l_active_joint"
+      ],
+      "right": [
+        "gripper_r_active_joint"
+      ]
+    },
+    "gripper_control_joint": {
+      "left": "/robot/joints/gripper_l_active_joint",
+      "right": "/robot/joints/gripper_r_active_joint"
+    },
+    "gripper_name": {
+      "left": "arx_gripper",
+      "right": "arx_gripper"
+    },
+    "gripper_type": "angular",
+    "max_force": -1,
+    "opened_positions": {
+      "left": [
+        0.044
+      ],
+      "right": [
+        0.044
+      ]
+    }
+  },
+  "robot": {
+    "arm": "right",
+    "base_prim_path": "/robot",
+    "dof_nums": 6,
+    "initial_position": [],
+    "joint_delta_time": 0.01,
+    "lock_joints": [],
+    "robot_description": "/arx/config.yaml",
+    "robot_name": "arx",
+    "robot_usd": "robot/arx/robot.usda",
+    "urdf_name": "/arx/arx.urdf"
+  }
+}

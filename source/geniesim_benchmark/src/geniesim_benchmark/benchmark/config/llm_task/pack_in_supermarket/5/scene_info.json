@@ -1,0 +1,230 @@
+{
+  "layout": {
+    "benchmark_green_apple_8740ccac": {
+      "description": {
+        "color": "green",
+        "descriptive_terms": [
+          "round",
+          "green",
+          "fresh",
+          "ripe",
+          "smooth"
+        ],
+        "dimensions": [
+          0.0828,
+          0.0902,
+          0.081
+        ],
+        "full_description": [
+          "A round, bright green apple with a speckled skin and a short brown stem."
+        ],
+        "materials": [
+          "fruit flesh",
+          "skin"
+        ],
+        "object_category": [
+          "fruit",
+          "pome"
+        ],
+        "semantic_name": [
+          "green_apple"
+        ],
+        "shape": "round",
+        "unit": "m"
+      },
+      "keywords": [
+        "product",
+        "green",
+        "green_apple",
+        "on_desk"
+      ],
+      "tags": [
+        "root_scene_b84b1410",
+        "desk_with_product_and_bag_72ba6a9a",
+        "place_product_on_desk_c66f1fa8",
+        "select_product_7afb7bdd",
+        "benchmark_green_apple_8740ccac"
+      ],
+      "usd": "benchmark_green_apple_000",
+      "xyz": [
+        -0.084,
+        -0.204,
+        0.86
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        -0.232341,
+        0.972634
+      ]
+    },
+    "benchmark_handbag_2846218d": {
+      "description": {},
+      "keywords": [
+        "handbag",
+        "bag",
+        "left_area",
+        "on_desk"
+      ],
+      "tags": [
+        "root_scene_b84b1410",
+        "desk_with_product_and_bag_72ba6a9a",
+        "place_bag_on_desk_ec4671b7",
+        "benchmark_handbag_2846218d"
+      ],
+      "usd": "benchmark_handbag_004",
+      "xyz": [
+        0.1,
+        0.113,
+        0.925
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.917698,
+        0.397279
+      ]
+    },
+    "table_0fe47ceb": {
+      "description": {
+        "color": "white",
+        "descriptive_terms": [
+          "simple",
+          "modern",
+          "compact",
+          "stable",
+          "functional"
+        ],
+        "dimensions": [
+          0.1687,
+          0.0668,
+          0.0668
+        ],
+        "full_description": [
+          "A white rectangular table with a flat top and four slender legs, viewed from multiple angles."
+        ],
+        "materials": [
+          "plastic",
+          "metal"
+        ],
+        "object_category": [
+          "furniture",
+          "table"
+        ],
+        "semantic_name": [
+          "table"
+        ],
+        "shape": "rectangular",
+        "unit": "m"
+      },
+      "keywords": [
+        "workspace_table",
+        "table",
+        "white",
+        "desktop_with_legs"
+      ],
+      "tags": [
+        "root_scene_b84b1410",
+        "desk_with_product_and_bag_72ba6a9a",
+        "table_0fe47ceb"
+      ],
+      "usd": "table_000",
+      "xyz": [
+        0.0,
+        0.0,
+        0.365
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "relations": {
+    "graph": {
+      "directed": true,
+      "edges": [
+        {
+          "source": "root_scene_b84b1410",
+          "target": "desk_with_product_and_bag_72ba6a9a"
+        },
+        {
+          "source": "desk_with_product_and_bag_72ba6a9a",
+          "target": "table_0fe47ceb"
+        },
+        {
+          "source": "desk_with_product_and_bag_72ba6a9a",
+          "target": "place_bag_on_desk_ec4671b7"
+        },
+        {
+          "source": "desk_with_product_and_bag_72ba6a9a",
+          "target": "place_product_on_desk_c66f1fa8"
+        },
+        {
+          "source": "place_bag_on_desk_ec4671b7",
+          "target": "benchmark_handbag_2846218d"
+        },
+        {
+          "source": "place_product_on_desk_c66f1fa8",
+          "target": "select_product_7afb7bdd"
+        },
+        {
+          "source": "select_product_7afb7bdd",
+          "target": "benchmark_green_apple_8740ccac"
+        }
+      ],
+      "graph": {
+        "rankdir": "LR"
+      },
+      "multigraph": false,
+      "nodes": [
+        {
+          "id": "root_scene_b84b1410"
+        },
+        {
+          "id": "desk_with_product_and_bag_72ba6a9a"
+        },
+        {
+          "id": "table_0fe47ceb",
+          "tags": [
+            "workspace_table",
+            "table",
+            "white",
+            "desktop_with_legs"
+          ]
+        },
+        {
+          "id": "place_bag_on_desk_ec4671b7"
+        },
+        {
+          "id": "benchmark_handbag_2846218d",
+          "tags": [
+            "handbag",
+            "bag",
+            "left_area",
+            "on_desk"
+          ]
+        },
+        {
+          "id": "place_product_on_desk_c66f1fa8"
+        },
+        {
+          "id": "select_product_7afb7bdd"
+        },
+        {
+          "id": "benchmark_green_apple_8740ccac",
+          "tags": [
+            "product",
+            "green",
+            "green_apple",
+            "on_desk"
+          ]
+        }
+      ]
+    }
+  },
+  "scene_id": "desk_with_product_and_bag",
+  "seed": 1078937671
+}

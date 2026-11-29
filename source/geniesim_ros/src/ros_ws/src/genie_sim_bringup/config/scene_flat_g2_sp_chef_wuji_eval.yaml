@@ -1,0 +1,213 @@
+# G2 (crsB + Wuji) standing in front of a wok holding chow-mein
+# noodles to flip.  Uses the scene_flat_g2_sp_chef.py plugin (sibling
+# file) — port of chow_mein_flip_fem.py — to add the kinematic wok body,
+# FEM tetrahedral noodles + ham dice + julienne strips, and the
+# autonomous SETTLE→GATHER→TOSS→CATCH→DWELL controller.
+#
+# Run:
+#   ros2 launch genie_sim_bringup app.launch.py \
+#     scene:=scene_flat_g2_sp_chef_wuji_eval \
+#     launcher_config:=launcher_newton_mjxpbd \
+#     headless:=false \
+#     physics_engine_visualizer:=newton
+#
+# Solver choice: XPBD (not VBD).  The FEM tet noodles need XPBD because
+# (a) ``add_soft_grid`` produces tet constraints, not cloth triangles,
+# and (b) VBD's per-substep displacement cap mutes the toss.  The
+# ``mjxpbd`` launcher pairs MuJoCo-Warp (rigid) with SolverXPBD
+# (particles).
+
+robot:
+  robot_name: G2_crsB_wuji
+  robot_prefix: genie
+  robot_source:
+    arm: crsB
+    body: g2
+    gripper: "wuji"
+    robot_model: genie
+    package: genie_sim_robot_model
+    pin_base_to_world: true
+    convert_joints_to_fixed: [base, head, body]   # weld all sub-trees → 16 DOFs gone from Featherstone
+    urdf:
+      inertia_source: default  # Explicit baseline used by the validated evaluation.
+    prebaked:
+      usda: robot/G2_crsB_wuji/robot.usda
+      visual_only: true  # Preserve authored materials; physics stays on the staged URDF.
+  init_base_pose:
+    # NOTE: pin_base_to_world welds base_link to the WORLD ORIGIN, so these
+    # values are ignored — base_link's tf really is (0,0,0).  Anything solved
+    # offline against the URDF must therefore add NO base offset.  (Verified:
+    # putting x=-0.03 here changed nothing, and the measured hand pose matched
+    # the zero-offset prediction to 1.2 mm.)
+    x: 0.0
+    y: 0.0
+    z: 0.04
+    theta: 0.0
+  init_joint_pos:
+    idx21_arm_l_joint1: 99.23405558125758
+    idx22_arm_l_joint2: -65.96491743230925
+    idx23_arm_l_joint3: -91.6157222583006
+    idx24_arm_l_joint4: -108.86897115995701
+    idx25_arm_l_joint5: -24.07694705854648
+    idx26_arm_l_joint6: 0.23325111839775814
+    idx27_arm_l_joint7: 0.0444042291226388
+    idx61_arm_r_joint1: -98.99255387060992
+    idx62_arm_r_joint2: -65.72719724310947
+    idx63_arm_r_joint3: 91.72836576082331
+    idx64_arm_r_joint4: -108.81614445124595
+    idx65_arm_r_joint5: 24.18792898346332
+    idx66_arm_r_joint6: -0.07557313317775559
+    idx67_arm_r_joint7: -0.039362200525487556
+    hand_r_thumb_joint1: 2.045532266670393
+    hand_r_thumb_joint2: 0.00033983204393585315
+    hand_r_thumb_joint3: 0.00010286641021519833
+    hand_r_thumb_joint4: 1.777141289377103e-05
+    hand_r_index_joint1: 0.00020812166960855079
+    hand_r_index_joint2: -0.0007738127729662983
+    hand_r_index_joint3: 5.224471900368697e-05
+    hand_r_index_joint4: 8.141471714530024e-06
+    hand_r_middle_joint1: 1.733290875117128e-05
+    hand_r_middle_joint2: -0.0007646056027179809
+    hand_r_middle_joint3: 4.271011925113276e-07
+    hand_r_middle_joint4: 8.543447720946349e-07
+    hand_r_ring_joint1: -1.8541775195834933e-05
+    hand_r_ring_joint2: -0.0007688465919880118
+    hand_r_ring_joint3: -9.753701294562118e-06
+    hand_r_ring_joint4: -2.6681219039588927e-07
+    hand_r_pinky_joint1: -0.00011440778557490956
+    hand_r_pinky_joint2: -0.000753372283366053
+    hand_r_pinky_joint3: -3.487687361500599e-05
+    hand_r_pinky_joint4: -3.6432304289758886e-06
+    idx03_body_joint3: 20.000008571513593
+    idx01_body_joint1: 0.0
+    idx02_body_joint2: 0.0
+    idx04_body_joint4: 0.0
+    idx05_body_joint5: 0.0
+    idx11_head_joint1: 0.0
+    idx12_head_joint2: 0.0
+    idx13_head_joint3: 0.0
+    hand_l_thumb_joint1: 2.045539096859563
+    hand_l_thumb_joint2: 0.0003473236028369947
+    hand_l_thumb_joint3: 0.00010149767046691611
+    hand_l_thumb_joint4: 1.8518580453764953e-05
+    hand_l_index_joint1: 0.00019950999527479918
+    hand_l_index_joint2: 0.0008064774575217109
+    hand_l_index_joint3: 5.024108639522173e-05
+    hand_l_index_joint4: 7.899302957972643e-06
+    hand_l_middle_joint1: 1.2860633615814364e-05
+    hand_l_middle_joint2: 0.0008072439986799361
+    hand_l_middle_joint3: 1.3715713325040355e-07
+    hand_l_middle_joint4: 1.1156374151740937e-06
+    hand_l_ring_joint1: -2.3446295142178477e-05
+    hand_l_ring_joint2: 0.0007874868823461058
+    hand_l_ring_joint3: -1.0477695689369024e-05
+    hand_l_ring_joint4: -1.1406214291690039e-07
+    hand_l_pinky_joint1: -0.00011766172934198178
+    hand_l_pinky_joint2: 0.0007445412967085737
+    hand_l_pinky_joint3: -3.5305618492732264e-05
+    hand_l_pinky_joint4: -3.4437971317849e-06
+
+# Newton GL viewer / OVRtx FreeCam initial pose.  Z-up world frame; lookat
+# sets the orbit pivot.  Frames the G2 chassis (~1.4 m tall) from
+# front-right, aimed at chest height.
+viewer_camera:
+  pos:    [1.6, -1.6, 1.2]
+  lookat: [0.0,  0.0, 0.8]
+
+cameras: []
+lidars: []
+
+# Keep this empty for the Newton-standalone demo.  assemble_scene synthesizes
+# a local scene_empty.usda (visual ground + dome light), while Newton adds its
+# own physical ground plane and the chef plugin adds the stove/ring.  The old
+# scenes/blank/blank.usda references Isaac's remote gridroom_black.usd; Newton
+# 1.4 rejects the stage when that network asset is unavailable.
+scene:
+
+# Newton particle extras — only active when launched with
+#   physics_engine:=newton  (or :=isaac_newton).
+# This scene is plugin-driven: the Python file referenced by
+# ``scene_plugin`` adds the wok body + FEM noodles + ham + strips at
+# engine build time, and runs the autonomous wok controller every step.
+# No ``entries:`` block is needed — the plugin handles everything.
+newton:
+  scene_plugin: scene_flat_g2_sp_chef.py
+
+  # Authored task visuals only: Newton keeps the original chef collision
+  # bodies, particles and scoring. Asset paths resolve under the assets root.
+  authored_visuals:
+    asset_path: background/home/fried_noodles/background.usda
+    root_prim: /World
+    hide_prims: [/World/objects]
+    use_asset_lights: true
+    # The source objects include a resting pot and 42 static food instances.
+    # Hide those copies; the pot below follows the actual Newton rigid body,
+    # while the original deforming particle surfaces remain authoritative.
+    body_visuals:
+      - body: chef_wok
+        source_prim: /World/objects/benchmark_pot_013
+        # World rim frame, NOT the authored pot's off-centre root origin.
+        reference_pose: [0.9949, 0.0, 1.09, 0.0, 0.0, 0.0, 1.0]
+    # Replace the stove display and hide Newton's default grey ground_plane.
+    # Its collision shape stays intact; the authored background remains visible.
+    hide_shape_prefixes: [chef_stove_, ground_plane]
+
+  # XPBD relaxation for stable resting FEM particles.
+  xpbd:
+    soft_body_relaxation: 0.7
+    soft_contact_relaxation: 0.3
+
+  # Experimental two-way rigid/particle coupling.  The fallback path remains
+  # in the engine and is restored by setting enabled=false.  MuJoCo owns all
+  # robot/wok/stove rigid bodies; XPBD owns the food particles and sees the
+  # rigid bodies as proxies.  Momentum harvested from XPBD contacts is fed
+  # back to MuJoCo on the next proxy pass.
+  coupling:
+    enabled: true
+    type: proxy
+    mode: lagged
+    iterations: 1
+    mass_scale: 1.0
+    proxy_relaxation: 0.5
+
+  # This robot has a five-finger hand, not a parallel-jaw gripper, so the wok
+  # handle stays a ROUND capsule and becomes a real collider in the DEFAULT
+  # collision group — the hand's own finger meshes contact it directly.  The
+  # square grip box + pad/lip geometry exists to give a two-point parallel jaw
+  # some form closure; a finger envelope gets its contact manifold from many
+  # links at once and does not need it.  See GraspGeometry in the plugin.
+  #
+  # This also avoids a dead end: the pads are looked up by the swiftpicker link
+  # names (gripper_r_*_support_link), which do NOT exist on this robot, so with
+  # enable=true the box would be created in a private collision_group with no
+  # pads to pair against — colliding with nothing, and the hand would pass
+  # straight through the handle.
+  chef:
+    grasp:
+      enable: false
+      # Remove Newton's imported 0.1 m inactive-contact shell from the right
+      # Wuji hand only.  Real contact still activates at geometric distance 0;
+      # this prevents nearby non-contacting finger geoms from consuming MJW's
+      # finite contact-record budget during a dense wrap grasp.
+      hand_body_prefix: "hand_r_"
+      hand_geom_gap: 0.0
+      # Enable sliding, torsional and rolling friction rows for the round handle.
+      condim: 6
+  # Wok friction tuple: sliding, torsional, rolling.
+  mjc_contact:
+    passive:
+      friction: [1.9, 0.08, 0.06]
+
+  solver:
+    # FEM tet noodles need XPBD (no per-substep velocity cap, real flip).
+    # The launcher_newton_mjxpbd.yaml routes this preference through.
+    prefer: xpbd
+
+  contact:
+    # Particle-vs-rigid contact defaults; the plugin applies wok values.
+    soft_ke: 1.0e3
+    soft_kd: 1.0
+    soft_mu: 0.3
+
+  # No ``entries:`` — the plugin emits all particles via add_soft_grid
+  # in on_build, which the assemble_newton sidecar doesn't know about.

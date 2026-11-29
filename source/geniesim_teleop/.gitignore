@@ -1,0 +1,19 @@
+# === pip install / build artifacts ===
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+pip-build-env-*/
+wheels/
+
+# === Python bytecode (created on import) ===
+__pycache__/
+*.pyc
+*.pyo
+
+# Local diagnostics and generated motion-control sessions
+.cache/
+.pytest_cache/
+/src/geniesim_teleop/app/

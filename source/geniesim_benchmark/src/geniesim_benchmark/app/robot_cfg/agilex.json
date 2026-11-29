@@ -1,0 +1,84 @@
+{
+  "camera": {
+    "/robot/arm_fl_end_link/hand_left_camera": [
+      640,
+      480
+    ],
+    "/robot/arm_fr_end_link/hand_right_camera": [
+      640,
+      480
+    ],
+    "/robot/base_link/head_camera": [
+      640,
+      480
+    ]
+  },
+  "closed_positions": {
+    "left": [
+      0
+    ],
+    "right": [
+      0
+    ]
+  },
+  "gripper": {
+    "closed_velocities": {
+      "left": [
+        -50
+      ],
+      "right": [
+        -50
+      ]
+    },
+    "end_effector_name": {
+      "left": "gripper_l_center_link",
+      "right": "gripper_r_center_link"
+    },
+    "end_effector_prim_path": {
+      "left": "/robot/gripper_fl_base_link/gripper_l_center_link",
+      "right": "/robot/gripper_fr_base_link/gripper_r_center_link"
+    },
+    "finger_names": {
+      "left": [
+        "gripper_fl_active_joint"
+      ],
+      "right": [
+        "gripper_fr_active_joint"
+      ]
+    },
+    "gripper_control_joint": {
+      "left": "/robot/joints/gripper_fl_active_joint",
+      "right": "/robot/joints/gripper_fr_active_joint"
+    },
+    "gripper_name": {
+      "left": "agilex_gripper",
+      "right": "agilex_gripper"
+    },
+    "gripper_type": "angular",
+    "max_force": -1,
+    "opened_positions": {
+      "left": [
+        0.04
+      ],
+      "right": [
+        0.04
+      ]
+    }
+  },
+  "robot": {
+    "arm": "right",
+    "base_prim_path": "/robot",
+    "dof_nums": 6,
+    "initial_position": [
+      -0.7,
+      0,
+      0.0
+    ],
+    "joint_delta_time": 0.01,
+    "lock_joints": [],
+    "robot_description": "/agilex/config.yaml",
+    "robot_name": "agilex",
+    "robot_usd": "robot/aloha/robot.usda",
+    "urdf_name": "/agilex/agilex.urdf"
+  }
+}

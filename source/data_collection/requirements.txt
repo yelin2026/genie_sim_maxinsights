@@ -1,0 +1,20 @@
+# Project dependencies; Docker constrains these to the bundled Isaac Sim 6.2 SDK.
+chardet
+colorama
+grasp_nms
+grpcio
+h5py
+numba
+numpy
+open3d
+openmesh
+pin
+protobuf
+pymeshlab
+rosbags
+rosbags.image
+rtree
+ruckig
+scikit-learn
+shapely
+trimesh

@@ -1,0 +1,17 @@
+{
+  "instructions": [
+    {
+      "instruction": "Scoop the popcorn with the right arm and pour it into the popcorn bucket."
+    }
+  ],
+  "subtask_steps": [
+    {
+      "checker": {
+        "ScoopPopcorn": {"interval": 10}
+      },
+      "instruction": "Scoop the popcorn with the right arm and pour it into the popcorn bucket.",
+      "step_out": 900
+    }
+  ],
+  "task_id": "scoop_popcorn"
+}

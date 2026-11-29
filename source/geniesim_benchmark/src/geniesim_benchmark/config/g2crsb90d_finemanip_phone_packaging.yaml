@@ -1,0 +1,13 @@
+app:
+  enable_rate_limit: true
+  enable_ros: false
+benchmark:
+  robot_usd: robot/G2_crsB_90d/robot_full_body_collision.usda
+  task_name: phone_packaging_g2_crsb90d
+  platform: g2_crsb_90d
+  sub_task_name: phone_packaging
+  num_instances: 10
+  seed: 1
+  model_arc: corobot
+  num_episode: 1
+  record: false

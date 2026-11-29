@@ -1,0 +1,16 @@
+# Python and local development artifacts.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Collection and replay output.
+/recording_data*/
+/tmp/
+/logs/
+
+# Runtime-generated kinematics descriptions.
+/config/robot_cfg/**/*_tmp.yaml
+/config/robot_cfg/**/*_tmp_rotated.yaml

@@ -1,0 +1,188 @@
+{
+  "layout": {
+    "benchmark_building_blocks_5877667f": {
+      "description": {
+        "color": "yellow",
+        "descriptive_terms": [
+          "small",
+          "yellow",
+          "cubic",
+          "simple",
+          "geometric"
+        ],
+        "dimensions": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "full_description": [
+          "A small, solid yellow cube with a matte finish."
+        ],
+        "materials": [
+          "plastic"
+        ],
+        "object_category": [
+          "toy",
+          "building_block"
+        ],
+        "semantic_name": [
+          "building_blocks"
+        ],
+        "shape": "cube",
+        "unit": "m"
+      },
+      "keywords": [
+        "building_block",
+        "colorful",
+        "cube",
+        "small",
+        "single"
+      ],
+      "tags": [
+        "root_scene_25ad8e26",
+        "drawer_with_single_building_block_b2c67380",
+        "place_block_on_cabinet_54f7d0f1",
+        "single_building_block_92bdbc2b",
+        "benchmark_building_blocks_5877667f"
+      ],
+      "usd": "benchmark_building_blocks_086",
+      "xyz": [
+        -0.016,
+        -0.06,
+        0.96
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.625428,
+        0.780282
+      ]
+    },
+    "iros_drawer_cabinet_63dad033": {
+      "description": {
+        "color": "brown",
+        "descriptive_terms": [
+          "rustic",
+          "organized",
+          "stacked",
+          "decorative",
+          "traditional"
+        ],
+        "dimensions": [
+          0.32535165548324585,
+          0.9099999964237213,
+          0.5097404718399048
+        ],
+        "full_description": [
+          "A tall wooden cabinet with multiple drawers of varying sizes, featuring woven and solid fronts with white rope handles."
+        ],
+        "materials": [
+          "wood",
+          "fabric",
+          "metal"
+        ],
+        "object_category": [
+          "furniture",
+          "storage"
+        ],
+        "semantic_name": [
+          "drawer_cabinet"
+        ],
+        "shape": "rectangular",
+        "unit": "m"
+      },
+      "keywords": [
+        "drawer_cabinet",
+        "storage",
+        "wood",
+        "furniture",
+        "ground_level"
+      ],
+      "tags": [
+        "root_scene_25ad8e26",
+        "drawer_with_single_building_block_b2c67380",
+        "place_block_on_cabinet_54f7d0f1",
+        "iros_drawer_cabinet_63dad033"
+      ],
+      "usd": "iros_drawer_cabinet_000",
+      "xyz": [
+        0.0,
+        0.0,
+        0.455
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "relations": {
+    "graph": {
+      "directed": true,
+      "edges": [
+        {
+          "source": "root_scene_25ad8e26",
+          "target": "drawer_with_single_building_block_b2c67380"
+        },
+        {
+          "source": "drawer_with_single_building_block_b2c67380",
+          "target": "place_block_on_cabinet_54f7d0f1"
+        },
+        {
+          "source": "place_block_on_cabinet_54f7d0f1",
+          "target": "iros_drawer_cabinet_63dad033"
+        },
+        {
+          "source": "place_block_on_cabinet_54f7d0f1",
+          "target": "single_building_block_92bdbc2b"
+        },
+        {
+          "source": "single_building_block_92bdbc2b",
+          "target": "benchmark_building_blocks_5877667f"
+        }
+      ],
+      "graph": {
+        "rankdir": "LR"
+      },
+      "multigraph": false,
+      "nodes": [
+        {
+          "id": "root_scene_25ad8e26"
+        },
+        {
+          "id": "drawer_with_single_building_block_b2c67380"
+        },
+        {
+          "id": "place_block_on_cabinet_54f7d0f1"
+        },
+        {
+          "id": "iros_drawer_cabinet_63dad033",
+          "tags": [
+            "drawer_cabinet",
+            "storage",
+            "wood",
+            "furniture",
+            "ground_level"
+          ]
+        },
+        {
+          "id": "single_building_block_92bdbc2b"
+        },
+        {
+          "id": "benchmark_building_blocks_5877667f",
+          "tags": [
+            "building_block",
+            "colorful",
+            "cube",
+            "small",
+            "single"
+          ]
+        }
+      ]
+    }
+  },
+  "scene_id": "drawer_with_single_building_block",
+  "seed": 1070517343
+}

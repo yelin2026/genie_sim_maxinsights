@@ -1,0 +1,236 @@
+# GenieSim Docker image — Isaac Sim 5.1 (omni_python) + Isaac Sim 6.2 (python3.12) + ROS 2 Jazzy.
+# Status: E.O.L. and deprecated. Use geniesim docker / docker6.2 for new deployments.
+#
+# Build:
+#   geniesim docker5.1 build
+#   geniesim docker5.1 build --china
+#
+# Or manually:
+#   docker build -f docker/Dockerfile.5.1 -t registry.agibot.com/genie-sim/geniesim3:latest .
+#
+# Base: NVIDIA Isaac Sim 5.1.0 image (Ubuntu 24.04). Isaac Sim 5.1 is
+# pre-installed at /isaac-sim with its own bundled Python accessible
+# via /isaac-sim/python.sh (aliased as omni_python).
+#
+# On top of that, Isaac Sim 6.2 is pip-installed into system python3.12,
+# exactly as in the main Dockerfile. This gives a single image where:
+#   omni_python  → Isaac Sim 5.1 (bundled /isaac-sim)
+#   python3      → Isaac Sim 6.2 (system python3.12) + ROS 2 Jazzy
+#
+# Host-user remap (1234 vs $(id -u)) is handled at *runtime* by
+# entrypoint.sh — see the comments there. Build-time UID stays at 1234.
+
+ARG ISAACSIM_REGISTRY=nvcr.io/nvidia
+ARG ISAACSIM_TAG=5.1.0
+
+FROM ${ISAACSIM_REGISTRY}/isaac-sim:${ISAACSIM_TAG}
+
+# Image-wide repository defaults; the CLI selects presets from docker/mirrors.toml.
+ARG APT_MIRROR=upstream
+ARG PIP_INDEX_URL=https://pypi.org/simple
+ARG ISAACSIM_PIP_VERSION=6.2.0.0
+ARG ISAACSIM_PYPI_INDEX=https://pypi.nvidia.com
+
+# The 6.2 co-install — same value as ISAACSIM_PIP_VERSION in
+# docker/Dockerfile (the 6.2 head, see the note there), and pinned for the
+# same reason: unpinned, this line installs whatever pypi.nvidia.com currently
+# serves, which silently made the *default* image's python3 carry a version
+# nothing in this repo had tested.
+#
+# Note this variant has *two* Isaac runtimes but only one MuJoCo pin:
+# `mujoco~=3.12.0` (source/geniesim_ros/pyproject.toml) is installed into
+# both interpreters, so Isaac 5.1's bundled Newton gets the 6.2-compatible
+# MuJoCo too. Unverified — see docker/GENIESIM4_MIGRATION.md §4 R14 and
+# §9 claim 11.
+ARG ISAACSIM_PIP_VERSION=6.2.0.0
+
+ENV ACCEPT_EULA=Y
+ENV OMNI_KIT_ACCEPT_EULA=Y
+ENV PRIVACY_CONSENT=Y
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PIP_BREAK_SYSTEM_PACKAGES=1
+ENV PIP_CONFIG_FILE=/etc/pip.conf
+
+USER root
+
+# omni_python wrapper — exec the real script so $0 stays /isaac-sim/python.sh.
+# Also open /isaac-sim to world-traverse (NVIDIA base ships it drwxr-x---).
+RUN printf '#!/bin/bash\nexec /isaac-sim/python.sh "$@"\n' > /usr/local/bin/omni_python && \
+    chmod +x /usr/local/bin/omni_python && \
+    chmod o+rx /isaac-sim
+
+COPY docker/configure_mirrors.py /usr/local/bin/geniesim-configure-mirrors
+RUN chmod +x /usr/local/bin/geniesim-configure-mirrors && \
+    omni_python /usr/local/bin/geniesim-configure-mirrors --apt "${APT_MIRROR}" --pip "${PIP_INDEX_URL}"
+
+# ------------------------------------------------------------
+# System dependencies + locale
+# ------------------------------------------------------------
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        bash \
+        wget \
+        curl \
+        git \
+        git-lfs \
+        sudo \
+        gosu \
+        lsb-release \
+        unzip \
+        xterm \
+        build-essential \
+        cmake \
+        libeigen3-dev \
+        ffmpeg \
+        jq \
+        vim \
+        acl \
+        locales \
+        software-properties-common \
+        ca-certificates \
+        gnupg \
+        python3 \
+        python3-pip \
+        python3-venv \
+        python3-dev \
+        python3-numpy python3-scipy python3-opencv \
+        iproute2 procps gettext-base \
+        libvulkan1 vulkan-tools \
+        libx11-6 libxrandr2 libxss1 libxcursor1 libxi6 libglu1-mesa \
+        libgl1 libegl1 libnss3 libxcomposite1 libxdamage1 libxext6 \
+        liburing2 liburing-dev \
+        graphviz libgraphviz-dev && \
+    locale-gen en_US en_US.UTF-8 && \
+    update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 && \
+    rm -rf /var/lib/apt/lists/*
+
+ENV LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8
+
+# ------------------------------------------------------------
+# ROS 2 Jazzy
+# https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html
+# ------------------------------------------------------------
+RUN add-apt-repository universe -y && \
+    geniesim-configure-mirrors --apt "${APT_MIRROR}" && \
+    curl -fsSL -o /tmp/ros2-apt-source.deb \
+        "https://github.com/ros-infrastructure/ros-apt-source/releases/download/1.1.0/ros2-apt-source_1.1.0.noble_all.deb" && \
+    dpkg -i /tmp/ros2-apt-source.deb && \
+    rm /tmp/ros2-apt-source.deb && \
+    apt-get update && apt-get install -y --no-install-recommends \
+        ros-jazzy-desktop \
+        ros-jazzy-rmw-cyclonedds-cpp \
+        ros-jazzy-vision-msgs-rviz-plugins \
+        ros-jazzy-joy \
+        ros-jazzy-xacro ros-jazzy-cv-bridge ros-jazzy-gazebo-msgs \
+        ros-dev-tools && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN rosdep init && rosdep update --rosdistro jazzy --include-eol-distros 2>&1 | grep -v "as root is not recommended"
+
+# ------------------------------------------------------------
+# Isaac Sim 6.2 — install into system python3.12.
+#
+# PIP_BREAK_SYSTEM_PACKAGES=1 (set above) lifts Ubuntu 24.04's PEP 668
+# restriction. The NVIDIA index is always supplied as --extra-index-url
+# because the isaacsim wheels live only there.
+# ------------------------------------------------------------
+RUN --mount=type=cache,target=/root/.cache/pip,sharing=locked \
+    python3 -m pip install --upgrade --ignore-installed pip && \
+    python3 -m pip install --upgrade --ignore-installed \
+        "isaacsim[all,extscache]==${ISAACSIM_PIP_VERSION}" \
+        --extra-index-url "${ISAACSIM_PYPI_INDEX}"
+
+# Pre-accept EULA for Isaac Sim 6.2 (OMNI_KIT_ACCEPT_EULA path)
+RUN mkdir -p /usr/local/lib/python3.12/dist-packages/isaacsim/kit && \
+    touch /usr/local/lib/python3.12/dist-packages/isaacsim/kit/EULA_ACCEPTED && \
+    chmod o+w /usr/local/lib/python3.12/dist-packages/isaacsim/kit
+
+# # isaacsim 6.2's pip prebundle has an old typing_extensions without Sentinel.
+# RUN curl -sSL "https://raw.githubusercontent.com/python/typing_extensions/main/src/typing_extensions.py" \
+#     -o /usr/local/lib/python3.12/dist-packages/isaacsim/extscache/omni.services.pip_archive-0.18.6+109.0.4.lx64.cp312/pip_prebundle/typing_extensions.py
+
+# ------------------------------------------------------------
+# Sudoers + workspace mountpoint
+#
+# The base image ships the "isaac-sim" user at uid:gid 1234:1234 and
+# owns /isaac-sim. We grant it passwordless sudo so entrypoint.sh can
+# do the runtime UID remap. /workspace is the canonical bind-mount
+# target for the host repo.
+# ------------------------------------------------------------
+RUN id isaac-sim >/dev/null 2>&1 || useradd -m -u 1234 -s /bin/bash isaac-sim && \
+    usermod -aG sudo isaac-sim && \
+    echo "isaac-sim ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/isaac-sim && \
+    chmod 0440 /etc/sudoers.d/isaac-sim && \
+    mkdir -p /workspace && chown 1234:1234 /workspace
+
+# ------------------------------------------------------------
+# GeneSim module dependencies (extracted from **tier-1** pyproject.toml files).
+# Installed into both omni_python (5.1 runtime) and system python3 (6.2 + ROS).
+# NOTE: collect_deps.py is shared across all variants — lives in docker/.
+# System Python also includes Pico/Wuji and recording dependencies.
+# The bundled 5.1 interpreter retains its simulator dependency selection.
+# ------------------------------------------------------------
+COPY docker/collect_deps.py /tmp/collect_deps.py
+COPY source/geniesim_cli/pyproject.toml /tmp/source/geniesim_cli/pyproject.toml
+COPY source/geniesim/pyproject.toml /tmp/source/geniesim/pyproject.toml
+COPY source/geniesim_benchmark/pyproject.toml /tmp/source/geniesim_benchmark/pyproject.toml
+COPY source/geniesim_ros/pyproject.toml /tmp/source/geniesim_ros/pyproject.toml
+COPY source/geniesim_teleop/pyproject.toml /tmp/source/geniesim_teleop/pyproject.toml
+ARG WUJI_SDK_VERSION=2026.8.17
+COPY docker/collect_runtime_constraints.py /opt/geniesim/docker/collect_runtime_constraints.py
+RUN --mount=type=cache,target=/root/.cache/pip,sharing=locked \
+    omni_python -m pip install --upgrade pip && \
+    omni_python /tmp/collect_deps.py /tmp/source > /tmp/geniesim_deps.txt && \
+    omni_python -m pip install --ignore-installed -r /tmp/geniesim_deps.txt && \
+    python3 /tmp/collect_deps.py /tmp/source --include-peer geniesim_teleop > /tmp/geniesim_deps.txt && \
+    python3 /opt/geniesim/docker/collect_runtime_constraints.py \
+        --constraints /opt/geniesim/docker/isaac-constraints.txt --repairs /tmp/runtime-repairs.txt && \
+    python3 -m pip install --ignore-installed --no-deps blinker \
+        -c /opt/geniesim/docker/isaac-constraints.txt && \
+    python3 -m pip install -r /tmp/geniesim_deps.txt -r /tmp/runtime-repairs.txt \
+        "wuji-sdk==${WUJI_SDK_VERSION}" \
+        -c /opt/geniesim/docker/isaac-constraints.txt && \
+    # OVRtx creates this search directory at startup, but its installed parent
+    # is root-owned. Prepare it here for the remapped non-root render process.
+    python3 -c 'from pathlib import Path; import ovrtx; (Path(ovrtx.__file__).parent / "bin/mdl/omniverse_exts").mkdir(parents=True, exist_ok=True)' && \
+    rm -rf /tmp/collect_deps.py /tmp/source /tmp/geniesim_deps.txt /tmp/runtime-repairs.txt
+
+# ------------------------------------------------------------
+# R14 guard: verify Newton's optional sim requirements after the constrained
+# system-Python install. The bundled 5.1 interpreter keeps its legacy install
+# path. See docker/check_newton_pins.py.
+# ------------------------------------------------------------
+COPY docker/check_newton_pins.py /tmp/check_newton_pins.py
+RUN python3 /tmp/check_newton_pins.py && rm -f /tmp/check_newton_pins.py
+
+# Pin numpy/scipy for omni_python — Isaac Sim 5.1 requires specific versions.
+RUN omni_python -m pip install --force-reinstall --no-cache-dir "numpy==1.26.4" "scipy==1.13.1"
+
+COPY ./3rdparty/ik_solver-0.4.3-cp311-cp311-linux_x86_64.whl /tmp/ik_solver-0.4.3-cp311-cp311-linux_x86_64.whl
+RUN omni_python -m pip install /tmp/ik_solver-0.4.3-cp311-cp311-linux_x86_64.whl
+
+# Benchmarks use the IK-SDK in the system Python 3.12 / Isaac 6.2 runtime.
+# Keep NumPy and the remaining SDK dependencies unchanged.
+COPY 3rdparty/ik_solver-0.4.3-cp312-cp312-linux_x86_64.whl /tmp/
+RUN python3 -m pip install --no-cache-dir --no-deps \
+        -c /opt/geniesim/docker/isaac-constraints.txt \
+        /tmp/ik_solver-0.4.3-cp312-cp312-linux_x86_64.whl && \
+    python3 -c "import ik_solver" && \
+    rm /tmp/ik_solver-0.4.3-cp312-cp312-linux_x86_64.whl
+
+COPY docker/entrypoint.sh /usr/local/bin/geniesim-entrypoint
+RUN chmod +x /usr/local/bin/geniesim-entrypoint
+
+# ------------------------------------------------------------
+# rosdep install for geniesim_ros packages
+# ------------------------------------------------------------
+COPY source/geniesim_ros/src/ros_ws/src /tmp/geniesim_ros_src
+RUN apt-get update && \
+    rosdep install --from-paths /tmp/geniesim_ros_src --ignore-src -y --rosdistro jazzy && \
+    rm -rf /tmp/geniesim_ros_src /var/lib/apt/lists/*
+
+RUN python3 -m pip check
+
+WORKDIR /workspace
+
+ENTRYPOINT ["/usr/local/bin/geniesim-entrypoint"]
+CMD ["bash"]
