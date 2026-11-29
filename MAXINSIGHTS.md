@@ -28,9 +28,12 @@
 
 ## 怎么用
 
-1. clone 这个仓库，把测评代码站点配置里的 `GENIE_SIM_DIR` 指到它。
-2. 仓库按测评代码 `configs/genie_sim.ref` 里记的提交检出。
-3. `bash tools/bmk.sh doctor` 会检查提交是否一致、有没有未提交的改动。
+- 测评仓库 `maxinsights_sim_self` 把这个仓库挂成子模块 `genie_sim/`，并锁定配套的提交。`git clone --recursive` 测评仓库就会一起拿到这个仓库；站点配置的 `GENIE_SIM_DIR` 缺省也指向它。
+- 测评仓库的 `bash tools/bmk.sh doctor` 会检查 genie_sim 的提交和子模块锁定的是否一致，以及有没有未提交的改动。
+- **改了 genie_sim 之后：**
+  1. 先在这个仓库里提交。
+  2. 到测评仓库里运行 `git -C genie_sim pull && git add genie_sim && git commit`，更新锁定的提交。
+  3. 跑一次 `bmk.sh smoke` 验收。
 
 ## 许可
 
