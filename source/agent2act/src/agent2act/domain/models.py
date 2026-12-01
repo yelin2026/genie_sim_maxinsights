@@ -209,6 +209,9 @@ class Decision:
     policy_chunks: int = 1
     proposal_id: str | None = None
     assessment: ReviewAssessment | None = None
+    # Optional structured answers ({key: value}) for tasks scored on information, not scene state.
+    # Submitting never moves the robot; it may accompany any mode or status.
+    answers: dict[str, Any] | None = None
 
     @classmethod
     def from_dict(cls, data: Any) -> Decision:
@@ -243,6 +246,13 @@ class Decision:
         for key in ("instruction", "reason", "success_condition"):
             if not isinstance(getattr(result, key), str) or not getattr(result, key).strip():
                 raise ContractError(f"decision {key} must be nonempty text")
+        if result.answers == {}:
+            result.answers = None  # "nothing new to submit"
+        if result.answers is not None:
+            if not isinstance(result.answers, dict):
+                raise ContractError("answers must be an object of key: value, or null")
+            if any(not isinstance(k, str) or not k.strip() for k in result.answers):
+                raise ContractError("answer keys must be nonempty text")
         if result.backend is not None and not isinstance(result.backend, str):
             raise ContractError("backend must be a string or null")
         if result.policy_capability is not None and (

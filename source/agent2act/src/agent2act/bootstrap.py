@@ -24,6 +24,7 @@ from agent2act.adapters.policies.pi05 import Pi05Adapter
 from agent2act.adapters.simulators.corobot import CoRobotCodec
 from agent2act.adapters.simulators.corobot_ik_frame import CoRobotIKFrameCodec
 from agent2act.application.routing import ExecutionRouter
+from agent2act.application.answers import AnswerChannel
 from agent2act.application.runtime import AgentRuntime
 from agent2act.configuration import AppSettings, parse_settings
 from agent2act.domain.errors import ConfigurationError, ContractError
@@ -128,7 +129,13 @@ class ApplicationFactory:
                     )
                     rollback.callback(kinematics.close)
                 runtime = AgentRuntime(
-                    spec, planner, router, event_sink or LoggingEventSink(session_id), kinematics
+                    spec,
+                    planner,
+                    router,
+                    event_sink or LoggingEventSink(session_id),
+                    kinematics,
+                    # Structured answers for an external evaluator, opt-in via AGENT2ACT_ANSWER_FILE.
+                    AnswerChannel.from_env(),
                 )
                 session = AgentSession(
                     runtime,

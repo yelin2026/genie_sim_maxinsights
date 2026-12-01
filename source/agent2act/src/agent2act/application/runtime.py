@@ -20,6 +20,7 @@ from agent2act.domain.models import ActionChunk, ContractError, Decision, Observ
 from agent2act.domain.ports import EventSink, Kinematics, Planner
 from agent2act.domain.validation import ActionValidator
 
+from .answers import AnswerChannel
 from .policy_run import PolicyRun
 from .proposals import PolicyProposal
 from .routing import ExecutionRouter
@@ -77,8 +78,11 @@ class AgentRuntime:
         router: ExecutionRouter,
         event_sink: EventSink,
         kinematics: Kinematics | None = None,
+        answers: AnswerChannel | None = None,
     ) -> None:
         self.spec, self.planner, self.router = spec, planner, router
+        # Optional structured-answer channel (application/answers.py); None leaves the contract unchanged.
+        self.answers = answers
         self.validator = ActionValidator(spec)
         self.config = router.config
         self.kinematics = kinematics
@@ -133,6 +137,8 @@ class AgentRuntime:
         self._last_issued = None
         self._last_observed = None
         self.sequence = 0
+        if self.answers is not None:
+            self.answers.reset()
         self.planner.reset()
         self.router.reset()
         self.episode_key = None
@@ -214,6 +220,18 @@ class AgentRuntime:
         self._pending_motion = deepcopy(decision)
         assert self._pending_motion.motion is not None
         self._pending_motion.motion["waypoints"][0]["duration_s"] = remaining_steps * self.spec.dt_s
+
+    def _submit_answers(self, decision: Decision) -> None:
+        """Record answers as soon as the decision is contract-valid: they are information, so a later
+        motion rejection or replan must not lose (or delay past the motion) an already formed answer."""
+        assert decision.answers is not None
+        if self.answers is None:
+            result = {"written": {}, "skipped": {k: "no answer channel" for k in decision.answers}}
+        else:
+            result = self.answers.submit(decision.answers)
+        self.event_sink(
+            {"episode": self.episode_key, "sequence": self.sequence, "status": "answers_submitted", **result}
+        )
 
     def _review_policy(self, run: PolicyRun, reason: str) -> None:
         self._policy_review = run.summary(reason)
@@ -457,6 +475,10 @@ class AgentRuntime:
                     "proposal_error": proposal_error,
                     "previous_assessment": deepcopy(self._assessment),
                 }
+                answer_context = self.answers.context() if self.answers is not None else None
+                if answer_context is not None:
+                    context["answers"] = answer_context
+                fresh_decision = False  # continued grants/motions repeat an earlier decision's answers
                 with self._phase("planner", attempt):
                     if attempt == 0 and policy_run is not None:
                         decision = deepcopy(policy_run.decision)
@@ -475,9 +497,12 @@ class AgentRuntime:
                     else:
                         self._continuations = 0
                         decision = self.planner.decide(obs, context)
+                        fresh_decision = True
                     # Validate custom planner decisions against the public contract.
                     decision = Decision.from_dict(asdict(decision))
                     self.router.check(decision)
+                    if fresh_decision and decision.answers is not None:
+                        self._submit_answers(decision)
                     if (
                         decision.assessment is not None
                         and (

@@ -49,6 +49,7 @@ from .motion_context import (
     without_speed_context,
 )
 from .prompts import (
+    ANSWER_INSTRUCTIONS,
     BASE_INSTRUCTIONS,
     FINAL_HOLD_INSTRUCTIONS,
     STATIC_RGB_CALIBRATION_INSTRUCTIONS,
@@ -374,6 +375,7 @@ class ResponsesPlanner:
         self._waist_control_active = False
         self._base_control_active = False
         self._final_hold_active = False
+        self._answers_active = False
         self._episode_start_body: list[float] | None = None
         self._visual_sequence: int | None = None
         self._last_visual: list[dict[str, Any]] = []
@@ -386,6 +388,7 @@ class ResponsesPlanner:
         self._waist_control_active = False
         self._base_control_active = False
         self._final_hold_active = False
+        self._answers_active = False
         self._episode_start_body = None
         self._ranked_motion_candidates = False
         self._ranked_motion_candidate_count = 5
@@ -801,6 +804,7 @@ class ResponsesPlanner:
             context.get("execution", {}).get("executors", {}).get("motion", {}).get("base_control")
         )
         self._final_hold_active = bool(context.get("execution", {}).get("complete_hold_steps"))
+        self._answers_active = bool(context.get("answers"))
         self._fixed_motion_steps = (
             context.get("execution", {})
             .get("executors", {})
@@ -885,6 +889,9 @@ class ResponsesPlanner:
         if self._grasp_geometry:
             table_z = state["height_prior"]["table_surface_z_m"] if self._height_prior else None
             state["grasp_geometry"] = self._grasp_geometry.context(table_z)
+        if self._answers_active:
+            # Top level, so no profile's context projection drops it.
+            state["answers"] = deepcopy(context["answers"])
         record_artifact(
             "observation-options",
             {
@@ -1193,6 +1200,7 @@ class ResponsesPlanner:
             (WAIST_INSTRUCTIONS if waist and self._waist_control_active else "")
             + (BASE_INSTRUCTIONS if self._base_control_active else "")
             + (FINAL_HOLD_INSTRUCTIONS if self._final_hold_active else "")
+            + (ANSWER_INSTRUCTIONS if self._answers_active else "")
             + (
                 ranked_motion_instructions(self._ranked_motion_candidate_count)
                 if self._ranked_motion_candidates

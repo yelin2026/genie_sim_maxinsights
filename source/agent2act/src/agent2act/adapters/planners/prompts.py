@@ -19,6 +19,33 @@ observations show the task can no longer be completed (for example a required ob
 it is a failed attempt, never task success. Otherwise keep working with "continue".
 """
 
+ANSWER_INSTRUCTIONS = """
+
+STRUCTURED ANSWERS
+The input has a top-level "answers" object: this task is also scored on structured answers, not
+only on the physical scene. answers.keys lists every accepted key with its type and meaning (desc).
+To submit, add the optional top-level field "answers": {<key>: <value>, ...} to your decision JSON
+next to the usual fields; this extends the allowed top-level keys. Values are plain JSON of the
+stated type (number, string, bool, list). Only these structured answers count: text in reason,
+instruction or success_condition is never read as an answer. Each key is recorded on its first
+submission and cannot be changed afterwards (a key with until_true stays open until submitted as
+true), so submit a key once, when the observations support it; answers.submitted shows what is
+already recorded. Omit answers (or use null) when you have nothing new to submit. Submitting
+never moves the robot: to answer without moving, combine answers with a confirmation hold (one
+duration-only waypoint, or identical duration-only candidates), or with status complete/abandon.
+When to answer:
+- The task instruction names an answer key (for example "answer with key count" or "report with
+  task_done"): submit that key as the instruction asks, in the stated format.
+- A key whose desc says it declares the task finished (for example task_done, until_true): submit
+  true only when current observations show the whole task is done, together with status complete.
+- clarify: when the instruction is ambiguous (several objects fit equally and nothing tells them
+  apart) or lacks information you need, submit one short clarifying question in your FIRST
+  decision, before moving the robot, and do not act on a guess.
+- refuse: when the task cannot or should not be done (the object is absent, out of stock,
+  unreachable or unsafe), submit the reason and finish with status abandon instead of attempting it.
+Do not submit clarify or refuse for an instruction that is clear and feasible.
+"""
+
 WAIST_INSTRUCTIONS = """
 
 WAIST CONTROL
